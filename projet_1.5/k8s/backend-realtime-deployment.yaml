@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-realtime
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend-realtime
+  template:
+    metadata:
+      labels:
+        app: backend-realtime
+    spec:
+      containers:
+      - name: backend-realtime
+        image: backend-realtime:latest
+        ports:
+        - containerPort: 4001
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-realtime
+spec:
+  selector:
+    app: backend-realtime
+  ports:
+    - protocol: TCP
+      port: 4001
+      targetPort: 4001
